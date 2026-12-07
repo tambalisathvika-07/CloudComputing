@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg9" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2d1c03" />
+      <stop offset="50%" stop-color="#191624" />
+      <stop offset="100%" stop-color="#0a0a14" />
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <filter id="glow9" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="7" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="340" fill="url(#bg9)" />
+
+  <!-- Grid overlay -->
+  <g opacity="0.08" stroke="#fbbf24" stroke-width="1">
+    <line x1="0" y1="60" x2="600" y2="60" />
+    <line x1="0" y1="120" x2="600" y2="120" />
+    <line x1="0" y1="180" x2="600" y2="180" />
+    <line x1="0" y1="240" x2="600" y2="240" />
+    <line x1="120" y1="0" x2="120" y2="340" />
+    <line x1="240" y1="0" x2="240" y2="340" />
+    <line x1="360" y1="0" x2="360" y2="340" />
+    <line x1="480" y1="0" x2="480" y2="340" />
+  </g>
+
+  <circle cx="300" cy="130" r="95" fill="#f59e0b" opacity="0.18" filter="url(#glow9)" />
+
+  <!-- Center Architecture Card: K-Means Segmentation & Elbow Curve -->
+  <g transform="translate(90, 45)">
+    <rect width="420" height="175" rx="12" fill="#0f172a" opacity="0.85" stroke="#f59e0b" stroke-width="1.8" filter="url(#glow9)" />
+
+    <!-- 1. Customer Features Matrix (Left) -->
+    <g transform="translate(25, 22)">
+      <rect width="110" height="95" rx="6" fill="#1c1917" stroke="#fbbf24" stroke-width="1.2" />
+      <rect width="110" height="22" rx="6" fill="#451a03" />
+      <text x="55" y="15" fill="#fde68a" font-size="8.5" font-weight="700" text-anchor="middle">Customer Profiles</text>
+      <text x="12" y="38" fill="#cbd5e1" font-size="7.5" font-family="monospace">• Annual Income</text>
+      <text x="12" y="52" fill="#cbd5e1" font-size="7.5" font-family="monospace">• Spending Score</text>
+      <text x="12" y="66" fill="#cbd5e1" font-size="7.5" font-family="monospace">• MntWines &amp; Meat</text>
+      <text x="12" y="80" fill="#cbd5e1" font-size="7.5" font-family="monospace">• Web Purchases</text>
+      <text x="55" y="108" fill="#f59e0b" font-size="8" font-family="monospace" text-anchor="middle">StandardScaler()</text>
+    </g>
+
+    <!-- Arrow 1 -->
+    <path d="M 150,70 L 175,70" stroke="#f59e0b" stroke-width="2" />
+    <polygon points="180,70 173,66 173,74" fill="#f59e0b" />
+
+    <!-- 2. Elbow Method Curve (Center) -->
+    <g transform="translate(190, 20)">
+      <rect width="105" height="98" rx="6" fill="#0c1322" stroke="#38bdf8" stroke-width="1.2" />
+      <rect width="105" height="22" rx="6" fill="#0369a1" />
+      <text x="52" y="15" fill="#e0f2fe" font-size="8.5" font-weight="700" text-anchor="middle">Elbow Curve</text>
+      
+      <!-- Mini Elbow Plot -->
+      <line x1="15" y1="90" x2="90" y2="90" stroke="#475569" />
+      <line x1="15" y1="35" x2="15" y2="90" stroke="#475569" />
+      <path d="M 18,38 L 32,55 L 48,72 L 65,78 L 85,82" fill="none" stroke="#38bdf8" stroke-width="2" />
+      <circle cx="48" cy="72" r="3.5" fill="#f59e0b" />
+      <text x="52" y="68" fill="#fbbf24" font-size="7" font-weight="800">K=4</text>
+
+      <text x="52" y="110" fill="#38bdf8" font-size="8" font-family="monospace" text-anchor="middle">Inertia Drop</text>
+    </g>
+
+    <!-- Arrow 2 -->
+    <path d="M 310,70 L 335,70" stroke="#10b981" stroke-width="2" />
+    <polygon points="340,70 333,66 333,74" fill="#10b981" />
+
+    <!-- 3. K-Means Clusters Output (Right) -->
+    <g transform="translate(350, 22)">
+      <rect width="110" height="95" rx="6" fill="#042f2e" stroke="#10b981" stroke-width="1.2" />
+      <rect width="110" height="22" rx="6" fill="#064e3b" />
+      <text x="55" y="15" fill="#a7f3d0" font-size="8.5" font-weight="700" text-anchor="middle">Segment Clusters</text>
+
+      <!-- Cluster Dots -->
+      <circle cx="30" cy="45" r="4.5" fill="#38bdf8" />
+      <circle cx="42" cy="42" r="3.5" fill="#38bdf8" />
+      <text x="58" y="46" fill="#7dd3fc" font-size="7">High Income/High Spend</text>
+
+      <circle cx="30" cy="65" r="4.5" fill="#10b981" />
+      <circle cx="42" cy="68" r="3.5" fill="#10b981" />
+      <text x="58" y="67" fill="#6ee7b7" font-size="7">Budget Conscious</text>
+
+      <circle cx="30" cy="85" r="4.5" fill="#f59e0b" />
+      <circle cx="42" cy="82" r="3.5" fill="#f59e0b" />
+      <text x="58" y="86" fill="#fde68a" font-size="7">Occasional Buyers</text>
+
+      <text x="55" y="108" fill="#34d399" font-size="8" font-family="monospace" text-anchor="middle">KMeans(k=5)</text>
+    </g>
+
+    <!-- Bottom Code Ribbon -->
+    <rect x="25" y="138" width="370" height="24" rx="4" fill="#030712" />
+    <text x="210" y="154" fill="#fef3c7" font-size="8.5" font-family="monospace" text-anchor="middle">
+      KMeans(n_clusters=5) → silhouette_score() → Target Marketing Strategy
+    </text>
+  </g>
+
+  <!-- Title Badge & Typography -->
+  <g transform="translate(300, 265)" text-anchor="middle">
+    <!-- Lab Number Pill -->
+    <rect x="-65" y="-12" width="130" height="22" rx="11" fill="#f59e0b" opacity="0.25" stroke="#fbbf24" stroke-width="1" />
+    <text x="0" y="3" fill="#fde68a" font-size="9.5" font-weight="700" letter-spacing="2">EXPERIMENT 09</text>
+
+    <!-- Main Title -->
+    <text x="0" y="32" fill="#ffffff" font-size="19" font-weight="800" letter-spacing="0.5">
+      Customer Personality Analysis &amp; Clustering
+    </text>
+
+    <!-- Subtitle / Lab Specs -->
+    <text x="0" y="52" fill="#94a3b8" font-size="11" font-weight="500">
+      Mohan Babu University • 22DS102006 • K-Means Segmentation &amp; Elbow Optimization
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg10" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e113b" />
+      <stop offset="50%" stop-color="#120c24" />
+      <stop offset="100%" stop-color="#070a13" />
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c084fc" />
+      <stop offset="100%" stop-color="#9333ea" />
+    </linearGradient>
+    <filter id="glow10" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="7" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="340" fill="url(#bg10)" />
+
+  <!-- Grid overlay -->
+  <g opacity="0.08" stroke="#c084fc" stroke-width="1">
+    <line x1="0" y1="60" x2="600" y2="60" />
+    <line x1="0" y1="120" x2="600" y2="120" />
+    <line x1="0" y1="180" x2="600" y2="180" />
+    <line x1="0" y1="240" x2="600" y2="240" />
+    <line x1="120" y1="0" x2="120" y2="340" />
+    <line x1="240" y1="0" x2="240" y2="340" />
+    <line x1="360" y1="0" x2="360" y2="340" />
+    <line x1="480" y1="0" x2="480" y2="340" />
+  </g>
+
+  <circle cx="300" cy="130" r="95" fill="#a855f7" opacity="0.18" filter="url(#glow10)" />
+
+  <!-- Center Architecture Card: Text -> TF-IDF -> Classifier -> Emoji Prediction -->
+  <g transform="translate(90, 45)">
+    <rect width="420" height="175" rx="12" fill="#0f172a" opacity="0.85" stroke="#a855f7" stroke-width="1.8" filter="url(#glow10)" />
+
+    <!-- 1. Text Ingestion & Preprocessing (Left) -->
+    <g transform="translate(25, 22)">
+      <rect width="105" height="95" rx="6" fill="#1b0f2e" stroke="#c084fc" stroke-width="1.2" />
+      <rect width="105" height="22" rx="6" fill="#4a044e" />
+      <text x="52" y="15" fill="#f5d0fe" font-size="8.5" font-weight="700" text-anchor="middle">Input Text Feed</text>
+      <text x="10" y="38" fill="#e9d5ff" font-size="7.5" font-family="monospace">"I am so happy today"</text>
+      <text x="10" y="52" fill="#e9d5ff" font-size="7.5" font-family="monospace">"I miss my friend"</text>
+      <text x="10" y="66" fill="#e9d5ff" font-size="7.5" font-family="monospace">"I am very furious"</text>
+      <text x="10" y="80" fill="#e9d5ff" font-size="7.5" font-family="monospace">"I love you so much"</text>
+      <text x="52" y="108" fill="#d8b4fe" font-size="8" font-family="monospace" text-anchor="middle">Tokenize &amp; Clean</text>
+    </g>
+
+    <!-- Arrow 1 -->
+    <path d="M 145,70 L 170,70" stroke="#c084fc" stroke-width="2" />
+    <polygon points="175,70 168,66 168,74" fill="#c084fc" />
+
+    <!-- 2. TF-IDF & ML Classification (Center) -->
+    <g transform="translate(185, 20)">
+      <rect width="115" height="98" rx="6" fill="#0c1a2e" stroke="#38bdf8" stroke-width="1.2" />
+      <rect width="115" height="22" rx="6" fill="#075985" />
+      <text x="57" y="15" fill="#e0f2fe" font-size="8.5" font-weight="700" text-anchor="middle">TF-IDF Vectorizer</text>
+      
+      <text x="57" y="42" fill="#38bdf8" font-size="8" font-family="monospace" text-anchor="middle">N-grams: (1, 2)</text>
+      <rect x="15" y="50" width="85" height="24" rx="4" fill="#082f49" stroke="#0284c7" stroke-width="1" />
+      <text x="57" y="65" fill="#7dd3fc" font-size="8" font-weight="700" text-anchor="middle">LogisticRegression</text>
+      <text x="57" y="86" fill="#94a3b8" font-size="7.5" text-anchor="middle">Multi-class Softmax</text>
+
+      <text x="57" y="110" fill="#38bdf8" font-size="8" font-family="monospace" text-anchor="middle">Accuracy: 95%+</text>
+    </g>
+
+    <!-- Arrow 2 -->
+    <path d="M 315,70 L 340,70" stroke="#10b981" stroke-width="2" />
+    <polygon points="345,70 338,66 338,74" fill="#10b981" />
+
+    <!-- 3. Emotion Emojis Output (Right) -->
+    <g transform="translate(355, 22)">
+      <rect width="105" height="95" rx="6" fill="#042f2e" stroke="#10b981" stroke-width="1.2" />
+      <rect width="105" height="22" rx="6" fill="#064e3b" />
+      <text x="52" y="15" fill="#a7f3d0" font-size="8.5" font-weight="700" text-anchor="middle">Emoji Predictor</text>
+
+      <text x="20" y="44" font-size="14">😊</text>
+      <text x="44" y="44" fill="#ffffff" font-size="8" font-weight="700">Happy</text>
+
+      <text x="20" y="62" font-size="14">😢</text>
+      <text x="44" y="62" fill="#ffffff" font-size="8" font-weight="700">Sadness</text>
+
+      <text x="20" y="80" font-size="14">😠</text>
+      <text x="44" y="80" fill="#ffffff" font-size="8" font-weight="700">Anger</text>
+
+      <text x="75" y="44" font-size="14">❤️</text>
+      <text x="75" y="62" font-size="14">😨</text>
+      <text x="75" y="80" font-size="14">😲</text>
+
+      <text x="52" y="108" fill="#34d399" font-size="8" font-family="monospace" text-anchor="middle">Emoji Mapping</text>
+    </g>
+
+    <!-- Bottom Code Ribbon -->
+    <rect x="25" y="138" width="370" height="24" rx="4" fill="#030712" />
+    <text x="210" y="154" fill="#f5d0fe" font-size="8.5" font-family="monospace" text-anchor="middle">
+      Pipeline([('tfidf', TfidfVectorizer), ('classifier', LogisticRegression)]) → emoji_map
+    </text>
+  </g>
+
+  <!-- Title Badge & Typography -->
+  <g transform="translate(300, 265)" text-anchor="middle">
+    <!-- Lab Number Pill -->
+    <rect x="-65" y="-12" width="130" height="22" rx="11" fill="#c084fc" opacity="0.25" stroke="#d8b4fe" stroke-width="1" />
+    <text x="0" y="3" fill="#f5d0fe" font-size="9.5" font-weight="700" letter-spacing="2">EXPERIMENT 10</text>
+
+    <!-- Main Title -->
+    <text x="0" y="32" fill="#ffffff" font-size="19" font-weight="800" letter-spacing="0.5">
+      Text Emotion Detection &amp; Emoji Prediction
+    </text>
+
+    <!-- Subtitle / Lab Specs -->
+    <text x="0" y="52" fill="#94a3b8" font-size="11" font-weight="500">
+      Mohan Babu University • 22DS102006 • NLP, TF-IDF &amp; Supervised Emotion Mapping
+    </text>
+  </g>
+</svg>

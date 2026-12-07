@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg8" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#311028" />
+      <stop offset="50%" stop-color="#180e29" />
+      <stop offset="100%" stop-color="#090d16" />
+    </linearGradient>
+    <linearGradient id="roseGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f43f5e" />
+      <stop offset="100%" stop-color="#be123c" />
+    </linearGradient>
+    <linearGradient id="cyanGrad8" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+    <filter id="glow8" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="7" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="340" fill="url(#bg8)" />
+
+  <!-- Grid overlay -->
+  <g opacity="0.08" stroke="#f43f5e" stroke-width="1">
+    <line x1="0" y1="60" x2="600" y2="60" />
+    <line x1="0" y1="120" x2="600" y2="120" />
+    <line x1="0" y1="180" x2="600" y2="180" />
+    <line x1="0" y1="240" x2="600" y2="240" />
+    <line x1="120" y1="0" x2="120" y2="340" />
+    <line x1="240" y1="0" x2="240" y2="340" />
+    <line x1="360" y1="0" x2="360" y2="340" />
+    <line x1="480" y1="0" x2="480" y2="340" />
+  </g>
+
+  <circle cx="300" cy="130" r="95" fill="#f43f5e" opacity="0.18" filter="url(#glow8)" />
+
+  <!-- Center Architecture Card: Web Scraper to Sentiment Cloud -->
+  <g transform="translate(90, 45)">
+    <rect width="420" height="175" rx="12" fill="#0f172a" opacity="0.82" stroke="#f43f5e" stroke-width="1.8" filter="url(#glow8)" />
+
+    <!-- 1. HTML Parsing Box (Left) -->
+    <g transform="translate(25, 22)">
+      <rect width="105" height="95" rx="6" fill="#1f132b" stroke="#e11d48" stroke-width="1.2" />
+      <rect width="105" height="22" rx="6" fill="#4c0519" />
+      <text x="52" y="15" fill="#fecdd3" font-size="8.5" font-weight="700" text-anchor="middle">HTML Reviews</text>
+      <text x="10" y="38" fill="#fda4af" font-size="7.5" font-family="monospace">&lt;div class="review"&gt;</text>
+      <text x="10" y="52" fill="#38bdf8" font-size="7.5" font-family="monospace"> &lt;span&gt;5 Stars&lt;/span&gt;</text>
+      <text x="10" y="66" fill="#cbd5e1" font-size="7.5" font-family="monospace"> Great product!</text>
+      <text x="10" y="80" fill="#fda4af" font-size="7.5" font-family="monospace">&lt;/div&gt;</text>
+      <text x="52" y="108" fill="#fb7185" font-size="8" font-family="monospace" text-anchor="middle">BeautifulSoup</text>
+    </g>
+
+    <!-- Arrow 1 -->
+    <path d="M 145,70 L 170,70" stroke="#f43f5e" stroke-width="2" />
+    <polygon points="175,70 168,66 168,74" fill="#f43f5e" />
+
+    <!-- 2. WordCloud / VADER Hub (Center) -->
+    <g transform="translate(185, 20)">
+      <rect width="115" height="98" rx="6" fill="#0f172a" stroke="#a855f7" stroke-width="1.2" />
+      <rect width="115" height="22" rx="6" fill="#3b0764" />
+      <text x="57" y="15" fill="#f5d0fe" font-size="8.5" font-weight="700" text-anchor="middle">NLP &amp; WordCloud</text>
+      
+      <!-- WordCloud tags simulation -->
+      <text x="57" y="42" fill="#34d399" font-size="11" font-weight="800" text-anchor="middle">EXCELLENT</text>
+      <text x="32" y="58" fill="#38bdf8" font-size="8" font-weight="700">Quality</text>
+      <text x="82" y="58" fill="#f43f5e" font-size="8" font-weight="700">Worst</text>
+      <text x="57" y="72" fill="#fbbf24" font-size="9" font-weight="700" text-anchor="middle">Worth Buy</text>
+      <text x="25" y="86" fill="#a78bfa" font-size="7.5">Durable</text>
+      <text x="75" y="86" fill="#f87171" font-size="7.5">Delayed</text>
+
+      <text x="57" y="110" fill="#c084fc" font-size="8" font-family="monospace" text-anchor="middle">VADER Polarity</text>
+    </g>
+
+    <!-- Arrow 2 -->
+    <path d="M 315,70 L 340,70" stroke="#38bdf8" stroke-width="2" />
+    <polygon points="345,70 338,66 338,74" fill="#38bdf8" />
+
+    <!-- 3. Sentiment Intensity Output (Right) -->
+    <g transform="translate(355, 22)">
+      <rect width="105" height="95" rx="6" fill="#042f2e" stroke="#10b981" stroke-width="1.2" />
+      <rect width="105" height="22" rx="6" fill="#064e3b" />
+      <text x="52" y="15" fill="#a7f3d0" font-size="8.5" font-weight="700" text-anchor="middle">Sentiment Scatter</text>
+
+      <!-- Mini Scatter Axis -->
+      <line x1="12" y1="65" x2="95" y2="65" stroke="#6ee7b7" stroke-dasharray="2 2" />
+      <circle cx="25" cy="45" r="3.5" fill="#34d399" />
+      <circle cx="45" cy="85" r="3.5" fill="#f43f5e" />
+      <circle cx="65" cy="40" r="3.5" fill="#34d399" />
+      <circle cx="85" cy="65" r="3" fill="#94a3b8" />
+
+      <text x="52" y="108" fill="#34d399" font-size="8" font-family="monospace" text-anchor="middle">Scores (-1 to +1)</text>
+    </g>
+
+    <!-- Bottom Code Ribbon -->
+    <rect x="25" y="138" width="370" height="24" rx="4" fill="#030712" />
+    <text x="210" y="154" fill="#fecdd3" font-size="8.5" font-family="monospace" text-anchor="middle">
+      BeautifulSoup(html) → WordCloud() → VADER(compound &gt;= 0.05) → Scatter
+    </text>
+  </g>
+
+  <!-- Title Badge & Typography -->
+  <g transform="translate(300, 265)" text-anchor="middle">
+    <!-- Lab Number Pill -->
+    <rect x="-65" y="-12" width="130" height="22" rx="11" fill="#f43f5e" opacity="0.25" stroke="#fb7185" stroke-width="1" />
+    <text x="0" y="3" fill="#fda4af" font-size="9.5" font-weight="700" letter-spacing="2">EXPERIMENT 08</text>
+
+    <!-- Main Title -->
+    <text x="0" y="32" fill="#ffffff" font-size="19" font-weight="800" letter-spacing="0.5">
+      Web Scraping &amp; Review Sentiment Analysis
+    </text>
+
+    <!-- Subtitle / Lab Specs -->
+    <text x="0" y="52" fill="#94a3b8" font-size="11" font-weight="500">
+      Mohan Babu University • 22DS102006 • Beautiful Soup, NLTK &amp; VADER EDA
+    </text>
+  </g>
+</svg>
