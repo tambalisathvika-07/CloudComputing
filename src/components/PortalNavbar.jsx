@@ -42,8 +42,12 @@ export default function PortalNavbar({ activePage, onNavigate }) {
           onKeyDown={(e) => e.key === 'Enter' && handleSelect('home')}
           title="Cloud Computing Portal"
         >
-          <div className="portal-brand-icon">
-            <Cloud size={22} />
+          <div className="portal-brand-logo-wrap">
+            <img
+              src="/mbu-university-logo.png"
+              alt="MBU Mohan Babu University Logo"
+              className="portal-brand-logo-img"
+            />
           </div>
           <div className="portal-brand-text">
             <span className="portal-brand-title">Cloud Computing</span>
