@@ -29,7 +29,6 @@ export const cloudComputingModules = [
     institution: 'Mohan Babu University (MBU)',
     prerequisites: ['Operating Systems Basics', 'Computer Networks Fundamentals'],
     defaultProgress: 100,
-    pdfReference: '/cloud/Cloud_Computing_Complete_Notes.pdf',
     importantTopics: [
       'Origin, NIST Definition & Business Drivers',
       'Horizontal vs Vertical Scaling',
@@ -250,7 +249,6 @@ export const cloudComputingModules = [
     institution: 'Mohan Babu University (MBU)',
     prerequisites: ['Module 1: Virtualization & Cloud Foundations'],
     defaultProgress: 100,
-    pdfReference: '/cloud/Cloud_Computing_Complete_Notes.pdf',
     importantTopics: [
       'NIST Model & Cloud Cube Model',
       'IaaS vs PaaS vs SaaS Comparison Matrix',
@@ -429,7 +427,6 @@ export const cloudComputingModules = [
     institution: 'Mohan Babu University (MBU)',
     prerequisites: ['Module 2: Cloud Models & SOA'],
     defaultProgress: 100,
-    pdfReference: '/cloud/Cloud_Computing_Complete_Notes.pdf',
     importantTopics: [
       'IaaS Workloads, Pods, Aggregation & Silos',
       'Open SaaS, SOA & Enterprise Service Bus (ESB)',
@@ -609,7 +606,6 @@ export const cloudComputingModules = [
     institution: 'Mohan Babu University (MBU)',
     prerequisites: ['Module 2: PaaS Fundamentals', 'Web Application Basics'],
     defaultProgress: 100,
-    pdfReference: '/cloud/Cloud_Computing_Complete_Notes.pdf',
     importantTopics: [
       'PaaS Frameworks: Drupal, Eccentex, Squarespace, WaveMaker, Wolf',
       'Google Cloud PaaS: App Engine, Cloud Functions, Cloud Run, Firebase',
@@ -791,7 +787,6 @@ export const cloudComputingModules = [
     institution: 'Mohan Babu University (MBU)',
     prerequisites: ['Module 1–4: Virtualization, Cloud Models & Networking'],
     defaultProgress: 100,
-    pdfReference: '/cloud/Cloud_Computing_Complete_Notes.pdf',
     importantTopics: [
       'AWS Services Overview (Compute, Storage, DB, Security, AI/ML)',
       'Amazon EC2: AMIs, Pricing & Launching Instances',

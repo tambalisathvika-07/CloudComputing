@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import {
   BookOpen, Layers, Clock, Award, CheckCircle2,
   ArrowRight, ArrowLeft, Search, Terminal,
-  FileText, Download, Printer,
+  Download, Printer,
   Sparkles, Check, ChevronRight, X, Cloud,
   GraduationCap, HelpCircle, Server, Cpu, Database
 } from 'lucide-react';
