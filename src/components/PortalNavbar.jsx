@@ -33,29 +33,36 @@ export default function PortalNavbar({ activePage, onNavigate }) {
   return (
     <header className="portal-navbar">
       <div className="portal-navbar-inner">
-        {/* Brand: Cloud Computing */}
-        <div
-          className="portal-brand"
-          onClick={() => handleSelect('home')}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => e.key === 'Enter' && handleSelect('home')}
-          title="Cloud Computing Portal"
-        >
-          <div className="portal-brand-logo-wrap">
+        {/* Left: Profile Picture (replaces MBU Logo) + Cloud Computing Brand */}
+        <div className="portal-brand">
+          <button
+            type="button"
+            className={`portal-student-chip portal-brand-profile-btn ${activePage === 'profile' ? 'active' : ''}`}
+            onClick={() => handleSelect('profile')}
+            title={`Student Profile — ${portalStudent.name} (${portalStudent.rollNo})`}
+            aria-label="Open Student Profile"
+          >
             <img
-              src="/mbu-university-logo.png"
-              alt="MBU Mohan Babu University Logo"
-              className="portal-brand-logo-img"
+              src={portalStudent.photo}
+              alt={portalStudent.name}
             />
-          </div>
-          <div className="portal-brand-text">
+          </button>
+
+          <div
+            className="portal-brand-text"
+            onClick={() => handleSelect('home')}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => e.key === 'Enter' && handleSelect('home')}
+            title="Cloud Computing Home"
+            style={{ cursor: 'pointer' }}
+          >
             <span className="portal-brand-title">Cloud Computing</span>
-            <span className="portal-brand-sub">MBU • Academic Portal</span>
+            <span className="portal-brand-sub">{portalStudent.name}</span>
           </div>
         </div>
 
-        {/* Center: Exact 7 Top Navigation Links */}
+        {/* Center/Right: Exact 7 Top Navigation Links */}
         <nav className="portal-nav-links" aria-label="Primary Navigation">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
@@ -74,25 +81,8 @@ export default function PortalNavbar({ activePage, onNavigate }) {
           })}
         </nav>
 
-        {/* Right: Clickable Profile Picture (Opens Student Profile) & Mobile Toggle */}
-        <div className="portal-navbar-actions">
-          <button
-            type="button"
-            className={`portal-student-chip ${activePage === 'profile' ? 'active' : ''}`}
-            onClick={() => handleSelect('profile')}
-            title={`Student Profile — ${portalStudent.name} (${portalStudent.rollNo})`}
-            aria-label="Open Student Profile"
-          >
-            <img
-              src={portalStudent.photo}
-              alt={portalStudent.name}
-              onError={(e) => {
-                e.target.onerror = null;
-                e.target.src = '/mbu-emblem.png';
-              }}
-            />
-          </button>
-
+        {/* Mobile Toggle */}
+        <div className="portal-navbar-actions portal-mobile-only-actions">
           <button
             type="button"
             className="portal-mobile-toggle"
